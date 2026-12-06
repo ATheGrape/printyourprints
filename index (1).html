@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintYourPrints | Custom 3D Prints</title>
+<meta name="description" content="Custom 3D prints made to order. Send us your design or idea and we'll print it.">
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --text: #1d1f23;
+    --muted: #5d6270;
+    --accent: #e8590c;
+    --accent-dark: #c2480a;
+    --border: #e2e4e8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121317;
+      --surface: #1b1d23;
+      --text: #f1f2f4;
+      --muted: #a2a7b3;
+      --accent: #ff7a3d;
+      --accent-dark: #ff9466;
+      --border: #2c2f38;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121317;
+    --surface: #1b1d23;
+    --text: #f1f2f4;
+    --muted: #a2a7b3;
+    --accent: #ff7a3d;
+    --accent-dark: #ff9466;
+    --border: #2c2f38;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  header .container {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 4rem;
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; text-decoration: none; color: var(--text); }
+  .brand span { color: var(--accent); }
+  nav a {
+    margin-left: 1.25rem; text-decoration: none; color: var(--muted); font-size: 0.95rem;
+  }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: 5rem 0 4rem; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 1rem; }
+  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 40rem; margin: 0 0 2rem; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff;
+    padding: 0.8rem 1.5rem; border-radius: 8px; text-decoration: none;
+    font-weight: 600; border: none; cursor: pointer; font-size: 1rem;
+  }
+  .btn:hover { background: var(--accent-dark); }
+
+  section { padding: 3.5rem 0; }
+  section h2 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+  section > .container > p.lead { color: var(--muted); margin: 0 0 2rem; }
+
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li {
+    counter-increment: step; position: relative; padding-left: 3rem;
+    margin-bottom: 1.25rem; color: var(--muted);
+  }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps strong { color: var(--text); display: block; }
+
+  .area-notice {
+    background: var(--surface); border: 1px solid var(--accent);
+    border-left-width: 4px; border-radius: 8px;
+    padding: 0.9rem 1.1rem; margin: 0 0 1.25rem; max-width: 620px;
+  }
+  .pricing-note {
+    background: var(--surface); border: 1px dashed var(--border);
+    border-radius: 12px; padding: 1.5rem; color: var(--muted);
+  }
+
+  form {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; max-width: 620px;
+  }
+  .field { margin-bottom: 1.25rem; }
+  label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+  label .req { color: var(--accent); }
+  label .opt { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+  input, select, textarea {
+    width: 100%; padding: 0.7rem 0.8rem; font: inherit; color: var(--text);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  .row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  .form-status { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); min-height: 1.5em; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 0;
+    color: var(--muted); font-size: 0.9rem; text-align: center;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .settings-btn {
+    margin-left: 1.25rem; background: none; border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 0.4rem 0.8rem;
+    font: inherit; font-size: 0.9rem; cursor: pointer;
+  }
+  .settings-btn:hover { border-color: var(--accent); }
+  .settings-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 20;
+    display: flex; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .settings-overlay[hidden] { display: none; }
+  .settings-panel {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; width: 100%; max-width: 360px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+  .settings-panel h2 { font-size: 1.2rem; margin: 0 0 1rem; }
+  .settings-panel fieldset { border: none; padding: 0; margin: 0 0 1.25rem; }
+  .settings-panel legend { font-weight: 600; margin-bottom: 0.6rem; }
+  .settings-option {
+    display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.25rem;
+    cursor: pointer; border-radius: 6px;
+  }
+  .settings-option input { width: auto; accent-color: var(--accent); }
+  .settings-option span small { display: block; color: var(--muted); font-size: 0.85rem; }
+  .settings-actions { display: flex; justify-content: flex-end; }
+  .settings-actions .btn { padding: 0.6rem 1.2rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="brand" href="#top">Print<span>Your</span>Prints</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#order">Order</a>
+      <button class="settings-btn" id="settings-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-panel" title="Settings">&#9881; Settings</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="container">
+      <h1>Custom 3D prints,<br>made to order.</h1>
+      <p>Send us your design, idea, or reference photo and we'll turn it into a finished print. One piece or a small batch.</p>
+      <a class="btn" href="#order">Request a print</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="container">
+      <h2>What we print</h2>
+      <p class="lead">Practical parts, decorative pieces, and one-off custom designs.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Custom prints</h3>
+          <p>Your own model or a design we help you develop, printed to your specs.</p>
+        </div>
+        <div class="card">
+          <h3>Replacement parts</h3>
+          <p>Brackets, clips, knobs, and housings that are no longer available.</p>
+        </div>
+        <div class="card">
+          <h3>Prototypes</h3>
+          <p>Test fits and early versions so you can check a design before committing.</p>
+        </div>
+        <div class="card">
+          <h3>Decor and gifts</h3>
+          <p>Figurines, organizers, nameplates, and personalized pieces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="container">
+      <h2>How it works</h2>
+      <p class="lead">Simple from start to finish.</p>
+      <ol class="steps">
+        <li><strong>Send your request</strong>Fill out the form below with your contact info and what you want printed.</li>
+        <li><strong>We confirm details</strong>We'll reply to clarify size, material, color, and quantity.</li>
+        <li><strong>We print and check</strong>Your piece is printed, cleaned, and inspected before it ships.</li>
+        <li><strong>Pickup or delivery</strong>Get it delivered or pick it up, whichever works best for you.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2>Pricing</h2>
+      <p class="lead">Every print is priced to its size, material, and print time.</p>
+      <div class="pricing-note">
+        <!-- PRICING_PLACEHOLDER: replace this block with your price list -->
+        Pricing details coming soon. Send us your request and we'll reply with a quote.
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="container">
+      <h2>Request a print</h2>
+      <div class="area-notice" role="note">
+        <strong>Local service area:</strong> We only take print requests from Little Chute, Kaukauna, and Kimberly.
+      </div>
+      <p class="lead">Fields marked <span style="color:var(--accent)">*</span> are required.</p>
+      <form id="order-form" novalidate action="https://formspree.io/f/moewqdoz" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+        <div class="field">
+          <label for="city">City <span class="req">*</span></label>
+          <select id="city" name="city">
+            <option value="">Select your city</option>
+            <option value="Little Chute">Little Chute</option>
+            <option value="Kaukauna">Kaukauna</option>
+            <option value="Kimberly">Kimberly</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="address">Street address <span class="req">*</span></label>
+          <input type="text" id="address" name="address" autocomplete="street-address" placeholder="123 Main St">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="opt">(or use email)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 555-5555">
+          </div>
+        </div>
+        <div class="field">
+          <label for="print">What would you like printed? <span class="req">*</span></label>
+          <textarea id="print" name="print" placeholder="Describe the piece, or paste a link to a design file."></textarea>
+        </div>
+        <div class="field">
+          <label for="details">Additional notes or details <span class="opt">(optional)</span></label>
+          <textarea id="details" name="details" placeholder="Size, color, material, deadline, or anything else we should know."></textarea>
+        </div>
+        <button class="btn" type="submit">Send request</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="settings-overlay" id="settings-panel" hidden>
+  <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <h2 id="settings-title">Settings</h2>
+    <fieldset>
+      <legend>Theme</legend>
+      <label class="settings-option">
+        <input type="radio" name="theme" value="system">
+        <span>System <small>Match my device setting (default)</small></span>
+      </label>
+      <label class="settings-option">
+        <input type="radio" name="theme" value="light">
+        <span>Light</span>
+      </label>
+      <label class="settings-option">
+        <input type="radio" name="theme" value="dark">
+        <span>Dark</span>
+      </label>
+    </fieldset>
+    <div class="settings-actions">
+      <button class="btn" type="button" id="settings-close">Done</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    &copy; <span id="year"></span> PrintYourPrints. Custom 3D prints made to order.
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const form = document.getElementById("order-form");
+  const status = document.getElementById("form-status");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const city = form.city.value;
+    const allowedCities = ["Little Chute", "Kaukauna", "Kimberly"];
+    if (!allowedCities.includes(city)) {
+      status.textContent = "Sorry, we only take print requests from Little Chute, Kaukauna, and Kimberly.";
+      form.city.focus();
+      return;
+    }
+    const address = form.address.value.trim();
+    if (!address) {
+      status.textContent = "Please enter your street address.";
+      form.address.focus();
+      return;
+    }
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+    const print = form.print.value.trim();
+    const details = form.details.value.trim();
+
+    if (!email && !phone) {
+      status.textContent = "Please enter an email address or phone number so we can reach you.";
+      (email ? form.phone : form.email).focus();
+      return;
+    }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) {
+      status.textContent = "Please enter a valid email address.";
+      form.email.focus();
+      return;
+    }
+    if (!print) {
+      status.textContent = "Please describe what you'd like printed.";
+      form.print.focus();
+      return;
+    }
+
+    // Spam trap: real visitors leave this hidden field empty.
+    if (form._gotcha.value) {
+      status.textContent = "Thanks! We'll be in touch soon.";
+      form.reset();
+      return;
+    }
+
+    const endpoint = form.getAttribute("action");
+    if (!endpoint || endpoint.indexOf("https://formspree.io/f/") !== 0) {
+      status.textContent = "This form isn't connected yet. Please call or email us instead.";
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    status.textContent = "Sending...";
+
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new FormData(form)
+    }).then((res) => {
+      if (res.ok) {
+        status.textContent = "Thanks! Your request was sent. We'll be in touch soon.";
+        form.reset();
+      } else {
+        status.textContent = "Sorry, something went wrong. Please try again.";
+      }
+    }).catch(() => {
+      status.textContent = "Sorry, something went wrong. Please try again.";
+    }).finally(() => {
+      submitBtn.disabled = false;
+    });
+  });
+
+  // Settings: theme (system by default)
+  const THEME_KEY = "pyp-theme";
+  const root = document.documentElement;
+  const settingsBtn = document.getElementById("settings-btn");
+  const settingsPanel = document.getElementById("settings-panel");
+  const settingsClose = document.getElementById("settings-close");
+  const themeInputs = document.querySelectorAll('input[name="theme"]');
+
+  function getSavedTheme() {
+    try { return localStorage.getItem(THEME_KEY) || "system"; }
+    catch (e) { return "system"; }
+  }
+  function saveTheme(value) {
+    try { localStorage.setItem(THEME_KEY, value); } catch (e) {}
+  }
+  function applyTheme(value) {
+    if (value === "light" || value === "dark") {
+      root.setAttribute("data-theme", value);
+    } else {
+      root.removeAttribute("data-theme");
+    }
+  }
+
+  let savedTheme = getSavedTheme();
+  applyTheme(savedTheme);
+  themeInputs.forEach((input) => {
+    input.checked = input.value === savedTheme;
+    input.addEventListener("change", () => {
+      if (input.checked) {
+        applyTheme(input.value);
+        saveTheme(input.value);
+      }
+    });
+  });
+
+  function openSettings() {
+    settingsPanel.hidden = false;
+    settingsBtn.setAttribute("aria-expanded", "true");
+    const checked = document.querySelector('input[name="theme"]:checked');
+    (checked || themeInputs[0]).focus();
+  }
+  function closeSettings() {
+    settingsPanel.hidden = true;
+    settingsBtn.setAttribute("aria-expanded", "false");
+    settingsBtn.focus();
+  }
+
+  settingsBtn.addEventListener("click", openSettings);
+  settingsClose.addEventListener("click", closeSettings);
+  settingsPanel.addEventListener("click", (e) => {
+    if (e.target === settingsPanel) closeSettings();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !settingsPanel.hidden) closeSettings();
+  });
+</script>
+</body>
+</html>
